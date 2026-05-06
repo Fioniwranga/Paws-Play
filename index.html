@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Play | Premium Pet Food & Toys</title>
+    <meta name="description" content="Healthy food and fun toys for your happy pets. Premium nutrition and playful products.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="paw-print"></i> PAWS & PLAY
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-btn"><i data-lucide="search"></i></button>
+                <button class="icon-btn" id="user-btn"><i data-lucide="user"></i></button>
+                <a href="cart.html" class="icon-btn">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="badge">🐾 Premium Pet Care</div>
+                <h1 class="hero-title">Healthy Food & <br><span class="text-gradient">Fun Toys</span> <br>for Happy Pets</h1>
+                <p class="hero-text">Premium nutrition and playful products your pets will love. Crafted with love for your best friends.</p>
+                <div class="hero-btns">
+                    <a href="shop.html?cat=dog" class="btn btn-primary">Shop Dog Products</a>
+                    <a href="shop.html?cat=cat" class="btn btn-outline">Shop Cat Products</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">5K+</span>
+                        <span class="stat-label">Happy Pets</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">4.9/5</span>
+                        <span class="stat-label">Customer Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="pet-container">
+                    <div class="glow-circle"></div>
+                    <img src="image/hero.png" alt="Happy Dog and Cat" class="pet-image">
+                    <div class="eyes-overlay">
+                        <!-- Eyes will be injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="categories container">
+        <h2 style="text-align: center; margin-bottom: 50px;" data-aos="fade-up">Shop by Category</h2>
+        <div class="products-grid">
+            <!-- Dynamically loaded -->
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section style="background-color: var(--bg-beige);" id="about">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+                <div data-aos="fade-right">
+                    <img src="image/product3.png" alt="Happy Pet" style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow);">
+                </div>
+                <div data-aos="fade-left">
+                    <h2 style="margin-bottom: 24px;">We Care for Your Pets <br>Like They Are Ours</h2>
+                    <p style="margin-bottom: 32px;">Our products are sourced from the finest ingredients and materials. We believe every pet deserves a healthy, happy life filled with joy and play.</p>
+                    <ul style="list-style: none; display: grid; gap: 16px;">
+                        <li style="display: flex; align-items: center; gap: 12px; font-weight: 500;">
+                            <i data-lucide="check-circle" style="color: var(--accent);"></i> 100% Organic & Natural Ingredients
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; font-weight: 500;">
+                            <i data-lucide="check-circle" style="color: var(--accent);"></i> Eco-friendly & Durable Toys
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; font-weight: 500;">
+                            <i data-lucide="check-circle" style="color: var(--accent);"></i> Vet Recommended Products
+                        </li>
+                    </ul>
+                    <a href="shop.html" class="btn btn-primary" style="margin-top: 40px;">Explore Products</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="container" style="text-align: center;">
+        <div class="glass" style="padding: 80px; border-radius: var(--radius-lg);">
+            <h2 style="margin-bottom: 16px;">Join Our Pack</h2>
+            <p style="margin-bottom: 40px;">Subscribe to get the latest pet care tips and exclusive offers.</p>
+            <form class="newsletter-form" style="display: flex; max-width: 500px; margin: 0 auto; gap: 12px;">
+                <input type="email" placeholder="Enter your email" style="flex: 1; padding: 16px 24px; border-radius: 100px; border: 1px solid #ddd; outline: none;" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--text-dark); color: white; padding: 80px 0 40px;">
+        <div class="container" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px;">
+            <div>
+                <a href="#" class="logo" style="color: white; margin-bottom: 24px;">
+                    <i data-lucide="paw-print"></i> PAWS & PLAY
+                </a>
+                <p style="color: #aaa; margin-bottom: 24px;">Premium nutrition and playful products for your beloved pets. Quality guaranteed.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#" style="color: white;"><i data-lucide="instagram"></i></a>
+                    <a href="#" style="color: white;"><i data-lucide="facebook"></i></a>
+                    <a href="#" style="color: white;"><i data-lucide="twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 24px;">Quick Links</h4>
+                <ul style="list-style: none; display: grid; gap: 12px;">
+                    <li><a href="shop.html" style="color: #aaa; text-decoration: none;">Shop All</a></li>
+                    <li><a href="#" style="color: #aaa; text-decoration: none;">Dog Food</a></li>
+                    <li><a href="#" style="color: #aaa; text-decoration: none;">Cat Toys</a></li>
+                    <li><a href="#" style="color: #aaa; text-decoration: none;">Accessories</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 24px;">Support</h4>
+                <ul style="list-style: none; display: grid; gap: 12px;">
+                    <li><a href="#" style="color: #aaa; text-decoration: none;">Shipping Policy</a></li>
+                    <li><a href="#" style="color: #aaa; text-decoration: none;">Returns</a></li>
+                    <li><a href="contact.html" style="color: #aaa; text-decoration: none;">Contact Us</a></li>
+                    <li><a href="#" style="color: #aaa; text-decoration: none;">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container" style="border-top: 1px solid #444; padding-top: 40px; text-align: center; color: #666;">
+            <p>&copy; 2026 Paws & Play. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Search Overlay -->
+    <div id="search-overlay" class="search-overlay">
+        <button class="close-search"><i data-lucide="x"></i></button>
+        <div class="search-content">
+            <h2 style="color: white; margin-bottom: 30px;">Search Our Shop</h2>
+            <div class="search-input-wrapper">
+                <input type="text" placeholder="Search for food, toys, beds..." id="search-input">
+                <button class="search-submit"><i data-lucide="search"></i></button>
+            </div>
+            <div class="trending-searches">
+                <span style="color: rgba(255,255,255,0.6);">Trending:</span>
+                <a href="#">Organic Dog Food</a>
+                <a href="#">Cat Trees</a>
+                <a href="#">Puppy Toys</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div id="user-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button class="close-modal"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <p>Login to your Paws & Play account</p>
+            </div>
+            <form class="modal-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+            <div class="modal-footer">
+                <p>Don't have an account? <a href="#">Create one</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        lucide.createIcons();
+    </script>
+    <script src="js/main.js"></script>
+    <script src="js/hero.js"></script>
+</body>
+</html>

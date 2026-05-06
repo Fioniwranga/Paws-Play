@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Paws & Play</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .cart-page { padding: 150px 0; }
+        .cart-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; }
+        .cart-table th { text-align: left; padding: 20px; border-bottom: 2px solid #eee; }
+        .cart-table td { padding: 20px; border-bottom: 1px solid #eee; }
+        .cart-item-info { display: flex; align-items: center; gap: 20px; }
+        .cart-item-img { width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+        .quantity-btn { background: #eee; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+        .summary-card { background: white; padding: 32px; border-radius: 24px; box-shadow: var(--shadow); }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 16px; }
+    </style>
+</head>
+<body>
+
+    <nav class="scrolled">
+        <div class="container nav-content">
+            <a href="index.html" class="logo"><i data-lucide="paw-print"></i> PAWS & PLAY</a>
+            <div class="nav-actions">
+                <a href="shop.html" class="btn btn-outline">Back to Shop</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container cart-page">
+        <h2>Your Shopping Cart</h2>
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin-top: 40px;">
+            <div>
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                        <!-- Items will be injected -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-card">
+                <h3>Order Summary</h3>
+                <div style="margin: 24px 0;">
+                    <div class="summary-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+                    <div class="summary-row"><span>Shipping</span><span>₹150</span></div>
+                    <div class="summary-row" style="font-weight: 700; border-top: 1px solid #eee; padding-top: 16px; margin-top: 16px;">
+                        <span>Total</span><span id="total">₹0</span>
+                    </div>
+                </div>
+                <a href="checkout.html" class="btn btn-primary" style="width: 100%; justify-content: center;">Proceed to Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function updateQuantity(id, delta) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Normalize old items
+            cart = cart.map(item => ({...item, quantity: item.quantity || 1}));
+            
+            const index = cart.findIndex(item => item.id === id);
+            if (index !== -1) {
+                cart[index].quantity += delta;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            if (window.Store) {
+                Store.cart = cart;
+                Store.updateCartCount();
+            }
+            
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Normalize old items
+            cart = cart.map(item => ({...item, quantity: item.quantity || 1}));
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<tr><td colspan="4">Your cart is empty.</td></tr>';
+                document.getElementById('subtotal').textContent = `₹0`;
+                document.getElementById('total').textContent = `₹0`;
+                return;
+            }
+
+            // Deduplicate for old carts just in case
+            const uniqueCart = [];
+            cart.forEach(item => {
+                const existing = uniqueCart.find(i => i.id === item.id);
+                if (existing) {
+                    existing.quantity += item.quantity;
+                } else {
+                    uniqueCart.push({...item});
+                }
+            });
+            cart = uniqueCart;
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            container.innerHTML = cart.map((item) => `
+                <tr>
+                    <td>
+                        <div class="cart-item-info">
+                            <img src="${item.image}" class="cart-item-img">
+                            <div>
+                                <h4 style="margin:0">${item.name}</h4>
+                                <span style="font-size:0.8rem; color:#888;">${item.category}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>₹${(item.price * 80).toFixed(0)}</td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                    </td>
+                    <td>₹${((item.price * 80) * item.quantity).toFixed(0)}</td>
+                </tr>
+            `).join('');
+
+            const subtotalVal = cart.reduce((acc, item) => acc + ((item.price * 80) * item.quantity), 0);
+            document.getElementById('subtotal').textContent = `₹${subtotalVal.toFixed(0)}`;
+            document.getElementById('total').textContent = `₹${(subtotalVal + 150).toFixed(0)}`;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
